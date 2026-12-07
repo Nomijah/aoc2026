@@ -30,3 +30,11 @@ func ReadLines(path string) iter.Seq[string] {
 		}
 	}
 }
+
+func ReadAll(path string) string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		panic(err)
+	}
+	return string(data)
+}
