@@ -29,11 +29,17 @@ func main() {
 		return items[i].val > items[j].val
 	})
 
-	fmt.Println(ConvertToInt(items[0].key) * ConvertToInt(items[1].key) * ConvertToInt(items[2].key))
+	fmt.Println(convertToInt(items[0].key) * convertToInt(items[1].key) * convertToInt(items[2].key))
+
+	sort.Slice(items, func(i, j int) bool {
+		return items[i].val < items[j].val
+	})
+
+	fmt.Println(convertToInt(items[0].key) * convertToInt(items[1].key) * convertToInt(items[2].key))
 
 }
 
-func ConvertToInt(s string) int {
+func convertToInt(s string) int {
 	n, err := strconv.Atoi(s)
 	if err != nil {
 		panic(err)
