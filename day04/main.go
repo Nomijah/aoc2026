@@ -3,6 +3,7 @@ package main
 import (
 	"aoc2026/internal/util"
 	"fmt"
+	"strings"
 )
 
 func main() {
@@ -11,6 +12,10 @@ func main() {
 		sum += checkBarcode(line)
 	}
 	fmt.Println(sum)
+
+	part2 := strings.Join(strings.Fields(util.ReadAll("day04/input.txt")), "")
+	//fmt.Println(part2)
+	fmt.Println(checkBarcode(part2))
 }
 
 func checkBarcode(s string) int {
