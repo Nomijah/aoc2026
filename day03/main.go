@@ -29,17 +29,56 @@ func main() {
 		}
 	}
 	fmt.Println(total)
+
+	total2 := 0
+	for i := 0; i < len(grid)-1; i++ {
+		for j := 0; j < len(grid[0])-1; j++ {
+			if grid[i][j] {
+				total2 += checkLoop(i, j)
+			}
+		}
+	}
+	fmt.Println(total2)
+
 }
 
-func squareCheck(a, b int) int {
+func squareCheck(y, x int) int {
 	sum := 0
-	for i := b + 1; i < len(grid[0]); i++ {
-		if grid[a][i] {
-			if a+(i-b) < len(grid) && grid[a+(i-b)][i] {
-				if grid[a+(i-b)][b] {
-					sum++
-				}
-			}
+	for x2 := x + 1; x2 < len(grid[0]); x2++ {
+		if y+(x2-x) >= len(grid) {
+			break
+		}
+		if grid[y][x2] && grid[y+(x2-x)][x2] && grid[y+(x2-x)][x] {
+			sum++
+		}
+	}
+	return sum
+}
+
+func squareCheckPartTwo(y, x, shift int) int {
+	sum := 0
+	for x2 := x + 1; x2 < len(grid[0]); x2++ {
+		dist := x2 - x
+		trY := y + shift
+		brY := trY + dist
+		blY := brY - shift
+		if brY >= len(grid) || blY < 0 || x2-shift < 0 {
+			break
+		}
+		if grid[trY][x2] && grid[brY][x2-shift] && grid[blY][x-shift] {
+			sum++
+			//fmt.Printf("(%d,%d),(%d,%d),(%d,%d),(%d,%d)\n", y, x, trY, x2, brY, x2-shift, blY, x-shift)
+		}
+	}
+	return sum
+}
+
+func checkLoop(y, x int) int {
+	sum := 0
+	for i := range len(grid[0]) {
+		if y+i <= len(grid) && x-i >= 0 {
+			sum += squareCheckPartTwo(y, x, i)
+
 		}
 	}
 	return sum
