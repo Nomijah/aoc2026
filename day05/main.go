@@ -16,6 +16,7 @@ func main() {
 	//	apndNine,
 	//}
 
+	// Part one
 	part1Funcs := []func(int) int{
 		octal,
 		bksp,
@@ -34,6 +35,39 @@ func main() {
 		sum += result
 	}
 	fmt.Println(sum)
+
+	// Part two
+	const limit = 10000
+	possible := make([]bool, limit)
+	possible[0] = true
+	queue := []int{0}
+
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
+
+		for _, fn := range part1Funcs {
+			result := fn(current)
+			if result < 0 || result >= limit {
+				continue
+			}
+			if !possible[result] {
+				possible[result] = true
+				queue = append(queue, result)
+			}
+		}
+	}
+
+	sum2 := 0
+
+	for i := range possible {
+		if possible[i] {
+			sum2 += i
+		}
+	}
+
+	fmt.Println(sum2)
+
 }
 
 func checkPossibleCombinations(funcs []func(int) int) []int {
